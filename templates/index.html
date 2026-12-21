@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Social Post Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">GEMINI + LANGCHAIN</p>
+        <h1>Social Post Generator</h1>
+        <p>Enter a topic to create a tweet and a LinkedIn post.</p>
+      </header>
+
+      <form method="post" class="topic-form">
+        <label for="topic">What should the posts be about?</label>
+        <div class="form-row">
+          <input
+            id="topic"
+            name="topic"
+            type="text"
+            value="{{ topic }}"
+            placeholder="For example: the benefits of learning Python"
+            required
+          >
+          <button type="submit">Generate posts</button>
+        </div>
+      </form>
+
+      {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      {% if posts %}
+        <section class="results">
+          <article class="post-card">
+            <h2>Tweet</h2>
+            <p>{{ posts.tweet }}</p>
+          </article>
+          <article class="post-card">
+            <h2>LinkedIn post</h2>
+            <p>{{ posts.linkedin }}</p>
+          </article>
+        </section>
+        <p class="note">These are drafts only. They are not posted to social media.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>
