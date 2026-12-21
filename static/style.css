@@ -1,0 +1,124 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f3f5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.page {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 72px 0;
+}
+
+.intro {
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  color: #5158c9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.intro > p:last-child,
+.note {
+  color: #596276;
+}
+
+.topic-form,
+.post-card {
+  padding: 24px;
+  border: 1px solid #e1e5ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(23 32 51 / 5%);
+}
+
+.topic-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 650;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #cbd2e0;
+  border-radius: 9px;
+  font: inherit;
+}
+
+button {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #5158c9;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4047b5;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.post-card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.post-card p {
+  margin-bottom: 0;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.error {
+  margin-top: 18px;
+  color: #a12626;
+}
+
+.note {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 44px 0;
+  }
+
+  .form-row,
+  .results {
+    display: flex;
+    flex-direction: column;
+  }
+}
